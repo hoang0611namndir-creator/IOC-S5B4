@@ -1,5 +1,6 @@
 package org.example.coursemanagement.services;
 
+import org.example.coursemanagement.dto.StudentCreateRequest;
 import org.example.coursemanagement.models.Student;
 import org.example.coursemanagement.repositories.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,5 +20,16 @@ public class StudentService {
 
     public List<Student> getAllStudents(){
         return repository.findAll();
+    }
+    public void createStudent(StudentCreateRequest request){
+
+        Student student = new Student();
+
+        student.setName(request.getName());
+
+        student.setEmail(request.getEmail());
+
+        repository.save(student);
+
     }
 }

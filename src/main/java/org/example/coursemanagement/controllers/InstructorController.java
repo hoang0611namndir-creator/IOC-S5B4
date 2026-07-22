@@ -15,12 +15,11 @@ import java.util.List;
 @RequestMapping("/instructors")
 public class InstructorController {
 
-    private final InstructorService service;
+    private final InstructorService instructorService;
 
     @Autowired
-    public InstructorController(InstructorService service) {
-
-        this.service = service;
+    public InstructorController(InstructorService instructorService) {
+        this.instructorService = instructorService;
 
     }
 
@@ -35,7 +34,7 @@ public class InstructorController {
 
                         "Success",
 
-                        service.findAllInstructors()
+                        instructorService.findAllInstructors()
 
                 )
 
@@ -57,7 +56,7 @@ public class InstructorController {
 
                             "Success",
 
-                            service.findInstructorById(id)
+                            instructorService.findInstructorById(id)
 
                     )
 
@@ -86,30 +85,17 @@ public class InstructorController {
     }
 
     @PostMapping
-    public ResponseEntity<ApiResponse<Instructor>> create(
+    public ResponseEntity<ApiResponse<Void>> create(
+            @RequestBody InstructorCreateRequest request){
 
-            @RequestBody InstructorCreateRequest request) {
-
-        Instructor instructor =
-
-                service.createInstructor(request);
+        instructorService.createInstructor(request);
 
         return ResponseEntity.status(HttpStatus.CREATED)
-
-                .body(
-
-                        new ApiResponse<>(
-
-                                true,
-
-                                "Created",
-
-                                instructor
-
-                        )
-
-                );
-
+                .body(new ApiResponse<>(
+                        true,
+                        "Instructor created successfully",
+                        null
+                ));
     }
 
 }

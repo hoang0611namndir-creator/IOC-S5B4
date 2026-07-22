@@ -1,13 +1,13 @@
 package org.example.coursemanagement.controllers;
 
+import org.example.coursemanagement.dto.StudentCreateRequest;
 import org.example.coursemanagement.models.Student;
 import org.example.coursemanagement.response.ApiResponse;
 import org.example.coursemanagement.services.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -32,6 +32,25 @@ public class StudentController {
                         service.getAllStudents()
                 )
         );
+
+    }
+    @PostMapping
+    public ResponseEntity<ApiResponse<Void>> create(
+            @RequestBody StudentCreateRequest request){
+
+        service.createStudent(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+
+                .body(new ApiResponse<>(
+
+                        true,
+
+                        "Student created successfully",
+
+                        null
+
+                ));
 
     }
 
