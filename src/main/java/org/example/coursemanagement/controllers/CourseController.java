@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/courses")
+
 public class CourseController {
 
     private final CourseRepository courseRepository;
@@ -84,7 +85,7 @@ public class CourseController {
                                 course.getId(),
                                 course.getTitle(),
                                 course.getDescription(),
-                                course.getCredits()
+                                course.getStatus()
                         )
                 );
 

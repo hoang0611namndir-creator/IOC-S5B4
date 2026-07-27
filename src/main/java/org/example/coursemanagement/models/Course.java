@@ -1,72 +1,40 @@
 package org.example.coursemanagement.models;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.example.coursemanagement.enums.CourseStatus;
+import org.example.coursemanagement.models.Instructor;
 
 @Entity
 @Table(name = "courses")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Course {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
+    @Column(nullable = false)
     private String title;
 
+
+    @Column(length = 1000)
     private String description;
 
-    private Integer credits;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private CourseStatus status;
 
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
-
-
-    public Course() {
-    }
-
-
-    public Long getId() {
-        return id;
-    }
-
-
-    public String getTitle() {
-        return title;
-    }
-
-
-    public String getDescription() {
-        return description;
-    }
-
-
-    public Integer getCredits() {
-        return credits;
-    }
-
-
-    public Instructor getInstructor() {
-        return instructor;
-    }
-
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-
-    public void setCredits(Integer credits) {
-        this.credits = credits;
-    }
-
-
-    public void setInstructor(Instructor instructor) {
-        this.instructor = instructor;
-    }
 }

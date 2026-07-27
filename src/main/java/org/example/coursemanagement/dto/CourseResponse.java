@@ -1,6 +1,8 @@
 package org.example.coursemanagement.dto;
 
 
+import org.example.coursemanagement.enums.CourseStatus;
+
 public class CourseResponse {
 
 
@@ -10,7 +12,7 @@ public class CourseResponse {
 
     private String description;
 
-    private Integer credits;
+    private CourseStatus status;
 
 
 
@@ -18,12 +20,13 @@ public class CourseResponse {
             Long id,
             String title,
             String description,
-            Integer credits
+            CourseStatus status
     ){
         this.id = id;
         this.title = title;
         this.description = description;
-        this.credits = credits;
+        this.status = status;
+
     }
 
 

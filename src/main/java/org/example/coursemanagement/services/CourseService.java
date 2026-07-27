@@ -3,6 +3,7 @@ package org.example.coursemanagement.services;
 
 import org.example.coursemanagement.dto.CourseResponse;
 import org.example.coursemanagement.dto.PageResponse;
+import org.example.coursemanagement.enums.CourseStatus;
 import org.example.coursemanagement.models.Course;
 import org.example.coursemanagement.repositories.CourseRepository;
 
@@ -26,56 +27,36 @@ public class CourseService {
 
 
 
-    public PageResponse<CourseResponse> getPagedCourses(
+    public PageResponse<CourseResponse> getPagedCoursesByStatus(
             int page,
             int size,
             String sortBy,
-            Sort.Direction direction
-    ){
+            Sort.Direction direction,
+            CourseStatus status
+    ) {
 
-
-        // safety check
-        if(page < 0){
-            page = 0;
-        }
-
-
-
-        // default sort
-        if(sortBy == null || sortBy.isBlank()){
-            sortBy = "id";
-        }
-
-
-
-        Sort sort = Sort.by(
-                direction,
-                sortBy
+        Pageable pageable = PageRequest.of(
+                page,
+                size,
+                Sort.by(direction, sortBy)
         );
 
 
+        Page<Course> coursePage =
+                courseRepository.findAllByStatus(status, pageable);
 
-        Pageable pageable =
-                PageRequest.of(
-                        page,
-                        size,
-                        sort
+
+        Page<CourseResponse> responsePage =
+                coursePage.map(course ->
+                        new CourseResponse(
+                                course.getId(),
+                                course.getTitle(),
+                                course.getDescription(),
+                                course.getStatus()
+                        )
                 );
 
 
-
-        Page<Course> courses =
-                courseRepository.findAll(pageable);
-
-
-
-        return courses.map(
-                course -> new CourseResponse(
-                        course.getId(),
-                        course.getTitle(),
-                        course.getDescription(),
-                        course.getCredits()
-                )
-        );
+        return new PageResponse<>(responsePage);
     }
 }
