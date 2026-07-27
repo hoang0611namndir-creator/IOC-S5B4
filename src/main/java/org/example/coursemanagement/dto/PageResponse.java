@@ -1,11 +1,15 @@
 package org.example.coursemanagement.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
-
+@Getter
+@Setter
+@AllArgsConstructor
 public class PageResponse<T> {
-
 
     private List<T> items;
 
@@ -13,58 +17,7 @@ public class PageResponse<T> {
 
     private int size;
 
-    private int totalItems;
+    private long totalElements;
 
     private int totalPages;
-
-    private boolean last;
-
-
-
-    public PageResponse(
-            List<T> items,
-            int page,
-            int size,
-            int totalItems,
-            int totalPages,
-            boolean last
-    ) {
-        this.items = items;
-        this.page = page;
-        this.size = size;
-        this.totalItems = totalItems;
-        this.totalPages = totalPages;
-        this.last = last;
-    }
-
-
-
-    public List<T> getItems() {
-        return items;
-    }
-
-
-    public int getPage() {
-        return page;
-    }
-
-
-    public int getSize() {
-        return size;
-    }
-
-
-    public int getTotalItems() {
-        return totalItems;
-    }
-
-
-    public int getTotalPages() {
-        return totalPages;
-    }
-
-
-    public boolean isLast() {
-        return last;
-    }
 }

@@ -1,103 +1,63 @@
 package org.example.coursemanagement.controllers;
 
-
 import org.example.coursemanagement.dto.ApiResponse;
-import org.example.coursemanagement.dto.CourseResponse;
+import org.example.coursemanagement.dto.CourseResponseV2;
 import org.example.coursemanagement.dto.PageResponse;
-import org.example.coursemanagement.models.Course;
-import org.example.coursemanagement.repositories.CourseRepository;
+import org.example.coursemanagement.enums.CourseStatus;
 import org.example.coursemanagement.services.CourseService;
 
-
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 
 
 @RestController
 @RequestMapping("/courses")
-
 public class CourseController {
-
-    private final CourseRepository courseRepository;
 
 
     private final CourseService courseService;
 
 
-
-    public CourseController(
-            CourseRepository courseRepository, CourseService courseService
-    ){
-        this.courseRepository = courseRepository;
+    public CourseController(CourseService courseService) {
         this.courseService = courseService;
     }
 
 
+    @GetMapping("/v2")
+    public ApiResponse<PageResponse<CourseResponseV2>> getCoursesV2(
 
-
-    @GetMapping
-    public PageResponse<CourseResponse> getPagedCourses(
+            @RequestParam(defaultValue = "0")
             int page,
+
+            @RequestParam(defaultValue = "10")
             int size,
+
+            @RequestParam(defaultValue = "title")
             String sortBy,
-            Sort.Direction direction
-    ){
 
-        if(page < 0){
-            page = 0;
-        }
+            @RequestParam(defaultValue = "ASC")
+            Sort.Direction direction,
 
+            @RequestParam(defaultValue = "ACTIVE")
+            CourseStatus status
 
-        if(sortBy == null || sortBy.isBlank()){
-            sortBy = "id";
-        }
+    ) {
 
 
-        Sort sort = Sort.by(
-                direction,
-                sortBy
-        );
-
-
-        Pageable pageable =
-                PageRequest.of(
+        PageResponse<CourseResponseV2> courses =
+                courseService.getPagedCoursesByStatusV2(
                         page,
                         size,
-                        sort
+                        sortBy,
+                        direction,
+                        status
                 );
 
 
-        Page<Course> coursePage =
-                courseRepository.findAll(pageable);
-
-
-
-        // Page<Course> -> Page<CourseResponse>
-        Page<CourseResponse> responsePage =
-                coursePage.map(
-                        course -> new CourseResponse(
-                                course.getId(),
-                                course.getTitle(),
-                                course.getDescription(),
-                                course.getStatus()
-                        )
-                );
-
-
-
-        return new PageResponse<>(
-                responsePage.getContent(),
-                responsePage.getNumber(),
-                responsePage.getSize(),
-                (int) responsePage.getTotalElements(),
-                responsePage.getTotalPages(),
-                responsePage.isLast()
+        return new ApiResponse<>(
+                true,
+                "Get courses successfully",
+                courses
         );
     }
 }
