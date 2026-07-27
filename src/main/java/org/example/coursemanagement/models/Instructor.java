@@ -1,56 +1,43 @@
 package org.example.coursemanagement.models;
 
-import org.example.coursemanagement.models.Course;
+
 import jakarta.persistence.*;
-import java.util.ArrayList;
 import java.util.List;
 
+
 @Entity
-@Table(name="instructors")
+@Table(name = "instructors")
 public class Instructor {
 
+
     @Id
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name="name",nullable=false,length=100)
+
     private String name;
 
-    @Column(name="email",nullable=false)
-    private String email;
 
-    @OneToMany(mappedBy="instructor")
-    private List<org.example.coursemanagement.models.Course> courses = new ArrayList<>();
 
-    public Instructor(){}
+    @OneToMany(mappedBy = "instructor")
+    private List<Course> courses;
 
-    public void setId(Long id) {
-        this.id = id;
+
+
+    public Instructor() {
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public void setCourses(List<Course> courses) {
-        this.courses = courses;
-    }
 
     public Long getId() {
         return id;
     }
 
+
     public String getName() {
         return name;
     }
 
-    public String getEmail() {
-        return email;
-    }
 
     public List<Course> getCourses() {
         return courses;

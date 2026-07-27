@@ -1,7 +1,7 @@
 package org.example.coursemanagement.controllers;
 
 import org.example.coursemanagement.dto.StudentEnrollmentRequest;
-import org.example.coursemanagement.response.ApiResponse;
+import org.example.coursemanagement.dto.ApiResponse;
 import org.example.coursemanagement.services.EnrollmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;

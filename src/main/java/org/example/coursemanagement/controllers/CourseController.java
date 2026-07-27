@@ -1,68 +1,73 @@
 package org.example.coursemanagement.controllers;
 
-import org.example.coursemanagement.dto.CourseCreateRequest;
-import org.example.coursemanagement.dto.CourseUpdateRequest;
-import org.example.coursemanagement.response.ApiResponse;
+
+import org.example.coursemanagement.dto.ApiResponse;
+import org.example.coursemanagement.dto.CourseResponse;
 import org.example.coursemanagement.services.CourseService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Sort;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+
 
 @RestController
 @RequestMapping("/courses")
 public class CourseController {
 
-    private final CourseService service;
 
-    @Autowired
-    public CourseController(CourseService service) {
-        this.service = service;
+
+    private final CourseService courseService;
+
+
+
+    public CourseController(
+            CourseService courseService
+    ){
+        this.courseService = courseService;
     }
+
+
+
 
     @GetMapping
-    public ResponseEntity<List<org.example.coursemanagement.models.Course>> getAll(){
+    public ResponseEntity<ApiResponse<Page<CourseResponse>>> getCourses(
 
-        return ResponseEntity.ok(service.findAllCourses());
 
-    }
-    @PostMapping
-    public ResponseEntity<ApiResponse<Void>> create(
-            @RequestBody CourseCreateRequest request){
+            @RequestParam(defaultValue = "0")
+            int page,
 
-        service.createCourse(request);
 
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ApiResponse<>(
-                        true,
-                        "Course created successfully",
-                        null
-                ));
-    }
+            @RequestParam(defaultValue = "10")
+            int size,
 
-    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> update(
-            @PathVariable Long id,
-            @RequestBody CourseUpdateRequest request){
 
-        service.updateCourse(id,request);
+            @RequestParam(required = false)
+            String sortBy,
+
+
+            @RequestParam(defaultValue = "DESC")
+            Sort.Direction direction
+
+    ){
+
+
+        Page<CourseResponse> result =
+                courseService.getPagedCourses(
+                        page,
+                        size,
+                        sortBy,
+                        direction
+                );
+
+
 
         return ResponseEntity.ok(
-
-                new ApiResponse<>(
-
-                        true,
-
-                        "Course updated successfully",
-
-                        null
-
-                )
-
+                ApiResponse.success(result)
         );
-
     }
 
 }
