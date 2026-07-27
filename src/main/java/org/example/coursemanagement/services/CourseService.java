@@ -2,6 +2,7 @@ package org.example.coursemanagement.services;
 
 
 import org.example.coursemanagement.dto.CourseResponse;
+import org.example.coursemanagement.dto.PageResponse;
 import org.example.coursemanagement.models.Course;
 import org.example.coursemanagement.repositories.CourseRepository;
 
@@ -25,7 +26,7 @@ public class CourseService {
 
 
 
-    public Page<CourseResponse> getPagedCourses(
+    public PageResponse<CourseResponse> getPagedCourses(
             int page,
             int size,
             String sortBy,
